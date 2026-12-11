@@ -118,26 +118,63 @@ Enemy_20D = random.randint(1, 20)
 Hero_Equation = Hero_20D + partyDict["Laezel"]["AtkMod"]
 Enemy_Equation = Enemy_20D + enemyDict["Troll"]["AtkMod"]
 
-if Enemy_Turn == True:
-    if Enemy_Equation >= partyDict["Laezel"]["AC"]:
-        print("----------------------------------")
+while partyDict["Laezel"]["HP"] > 0 and enemyDict["Troll"]["HP"] > 0:
 
-    elif Enemy_20D == 20:
-        Double_DMG = partyDict["Laezel"]["HP"] - (Enemy_Equation * 2)
 
-    elif Enemy_20D == 1:
-        print("Enemy Miss!")
+    Hero_20D = random.randint(1, 20)
+    Enemy_20D = random.randint(1, 20)
 
-    else:
-        print("Enemy Miss!")
+    Hero_Equation = Hero_20D + partyDict["Laezel"]["AtkMod"]
+    Enemy_Equation = Enemy_20D + enemyDict["Troll"]["AtkMod"]
 
-if Hero_Turn == True:
-    if Hero_Equation >= enemyDict["Troll"]["AC"]:
-        print("----------------------------------")
-    elif Hero_20D == 20:
-        Double_Hero_DMG = enemyDict["Troll"]["AC"] - (Hero_Equation * 2)
-    else:
-        print("Hero Miss!")
+    if Enemy_Turn == True:
+
+        if Enemy_20D == 20:
+            partyDict["Laezel"].update({"HP": partyDict["Laezel"]["HP"] - (Enemy_Equation * 2)})
+            print("Hero's HP:", partyDict["Laezel"]["HP"], "Troll Critical DMG:", Enemy_Equation)
+
+        elif Enemy_Equation >= partyDict["Laezel"]["AC"]:
+            partyDict["Laezel"].update({"HP" : partyDict["Laezel"]["HP"] - Enemy_Equation})
+            print("Hero's HP:", partyDict["Laezel"]["HP"], "Troll DMG:", Enemy_Equation)
+
+        elif Enemy_20D == 1:
+            print("Enemy Miss!")
+
+
+        else:
+            print("Enemy Miss!")
+
+    if partyDict["Laezel"]["HP"] < 0 and enemyDict["Troll"]["HP"] < 0:
+        break
+    time.sleep(1)
+    Enemy_Turn = False
+    Hero_Turn = True
+
+    if Hero_Turn == True:
+
+        if Hero_20D == 20:
+            enemyDict["Troll"].update({"HP": enemyDict["Troll"]["HP"] - (Hero_Equation * 2)})
+            print("Hero's Critical DMG", Hero_Equation, enemyDict["Troll"]["HP"])
+
+
+        elif Hero_Equation >= enemyDict["Troll"]["AC"]:
+            enemyDict["Troll"].update({"HP": enemyDict["Troll"]["HP"] - Hero_Equation})
+            print("Hero's DMG:", Hero_Equation, "Troll HP:", enemyDict["Troll"]["HP"])
+
+        elif Hero_20D == 1:
+            print("Hero miss")
+        else:
+            print("Hero Miss!")
+
+    if partyDict["Laezel"]["HP"] < 0 and enemyDict["Troll"]["HP"] < 0:
+        break
+
+    Hero_Turn = False
+    Enemy_Turn = True
+
+
+    time.sleep(1)
+
 
 # 3. If the attack hits, roll damage and subtract it from the target's hit points.
 
