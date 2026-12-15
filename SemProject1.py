@@ -176,6 +176,7 @@ while partyDict["Laezel"]["HP"] > 0 and enemyDict["Troll"]["HP"] > 0:
     time.sleep(1)
 
 
+
 # 3. If the attack hits, roll damage and subtract it from the target's hit points.
 
 # 4. The second in initiative rolls to attack (and rolls damage) afterwards.
